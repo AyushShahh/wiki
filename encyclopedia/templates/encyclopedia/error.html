@@ -1,0 +1,15 @@
+{% extends "encyclopedia/layout.html" %}
+{% load static %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+    <img src="{% static 'encyclopedia/cat.jpg' %}">
+    <br><br>
+    <h2>{{ code }} {{ title }}</h2>
+    {% autoescape off %}
+        {{ message }}
+    {% endautoescape %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+    {% autoescape off %}
+        {{ content }}
+    {% endautoescape %}
+    <p class="mt-4 font-italic font-weight-light"><a href="{% url 'edit' title %}">Edit</a> this page</p>
+{% endblock %}

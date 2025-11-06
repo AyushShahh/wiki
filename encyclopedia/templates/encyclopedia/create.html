@@ -1,0 +1,18 @@
+{% extends 'encyclopedia/layout.html' %}
+
+{% block title %}
+    New wiki page
+{% endblock %}
+
+{% block body %}
+    <h1>Create a new wiki page</h1>
+    <hr>
+    <form action="{% url 'create' %}" method="post">
+        {% csrf_token %}
+        <input type="text" placeholder="Page title" name="title" required>
+        <br><br>
+        <textarea style="height: 60vh;" name="markdown" placeholder="Enter markdown here..." required></textarea>
+        <br><br>
+        <input class="btn btn-primary" type="submit" value="Create">
+    </form>
+{% endblock %}
